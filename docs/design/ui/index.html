@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>辰光 · 访问控制台 — 登录</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-brand" aria-labelledby="brand-title">
+      <div class="brand-top">
+        <div class="brand-identity">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="15.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M20 4.5v8.2M34.8 12.5l-7 4.1M34.8 27.5l-7-4.1M20 35.5v-8.2M5.2 27.5l7-4.1M5.2 12.5l7 4.1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.6" fill="currentColor"/>
+          </svg>
+          <div>
+            <div class="brand-name">辰光</div>
+            <div class="brand-sub mono">ACCESS CONTROL</div>
+          </div>
+        </div>
+        <span class="prototype-tag">静态原型 · 无后端</span>
+      </div>
+
+      <div class="brand-copy">
+        <p class="brand-kicker mono">SIGNAL ROOM / 访问控制台</p>
+        <h1 id="brand-title" class="brand-title">访问，<br>必须有依据。</h1>
+        <p class="brand-lede">在一个 Agent 可以自主行动的平台里，权限不是设置项，而是边界。每一次进入，都要有明确的依据。</p>
+        <div class="brand-rule" aria-hidden="true"></div>
+        <div class="brand-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>策略引擎在线</span>
+          <span class="mono status-meta">60 codes / 70 endpoints</span>
+        </div>
+      </div>
+
+      <div class="brand-field">
+        <div class="permission-field" id="permission-field" aria-hidden="true"></div>
+        <div class="field-legend">
+          <span><i class="legend-dot is-active"></i>52 项生效权限</span>
+          <span><i class="legend-dot is-reserved"></i>8 项预留</span>
+        </div>
+      </div>
+
+      <div class="brand-foot mono">
+        <span>LOCAL / V3.0</span>
+        <span>RBAC / SIGNAL ROOM</span>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-panel-inner">
+        <div class="panel-heading">
+          <p class="panel-kicker mono">SECURE ENTRY / 01</p>
+          <h2 id="login-title">进入控制台</h2>
+          <p class="panel-lede">使用你的平台账户登录。不同角色会看到不同的入口。</p>
+        </div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <label class="field">
+            <span class="field-label">用户名</span>
+            <input id="username" name="username" type="text" value="admin" autocomplete="username" spellcheck="false" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">密码</span>
+            <input id="password" name="password" type="password" value="123456" autocomplete="current-password" required>
+          </label>
+
+          <label class="field">
+            <span class="field-label">验证码</span>
+            <span class="captcha-row">
+              <input id="captcha" name="captcha" type="text" inputmode="text" maxlength="4" placeholder="输入右侧字符" autocomplete="off" aria-describedby="captcha-code" required>
+              <button class="captcha-box" id="captcha-refresh" type="button" aria-label="刷新验证码">
+                <span id="captcha-code" class="mono">7K2M</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>
+                </svg>
+              </button>
+            </span>
+          </label>
+
+          <p class="form-error" id="login-error" role="alert"></p>
+
+          <button class="btn-entry" type="submit">
+            <span>进入控制台</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="quick-entry">
+          <div class="quick-head">
+            <span>原型快捷身份</span>
+            <span class="mono">ROLE PREVIEW</span>
+          </div>
+          <div class="quick-grid">
+            <button type="button" data-role="admin">
+              <span class="quick-name">管理员</span>
+              <span class="quick-meta">60 权限</span>
+            </button>
+            <button type="button" data-role="operator">
+              <span class="quick-name">运营</span>
+              <span class="quick-meta">36 权限</span>
+            </button>
+            <button type="button" data-role="viewer">
+              <span class="quick-name">访客</span>
+              <span class="quick-meta">9 权限</span>
+            </button>
+            <button type="button" data-role="none">
+              <span class="quick-name">无角色</span>
+              <span class="quick-meta">0 权限</span>
+            </button>
+          </div>
+          <p class="login-note">仅原型：数据为本地模拟，不会连接后端。验证码可任意输入 4 位字符。</p>
+        </div>
+      </div>
+
+      <footer class="login-footer">
+        <span>辰光 Agent 平台 · 访问控制台</span>
+        <span class="mono">v3.0 / 2026</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
